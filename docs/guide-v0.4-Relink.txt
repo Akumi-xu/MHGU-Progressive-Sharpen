@@ -1,0 +1,21 @@
+分段磨刀与翻滚取消 v0.4-Relink · progressive-sharpen
+
+功能
+用原版道具栏磨刀。普通砥石磨三次，每次回复 20 点斩味。磨刀鲹鱼磨两次，每次 30 点。急速磨刀一次回 60 点，缓慢磨刀用普通砥石四次各回 15 点。完整收势后合计回复 150 点，随身砥石和炼金狩技砥石合计 100 点。不会超过武器上限。
+磨刀期间按回避键可翻滚，受原版耐力和动作条件限制。首磨前取消不扣道具，首磨起按原版规则消耗一次，取消保留已回斩味。刚刃研磨和炼金附加效果仍需完成。仅处理本地猎人的原版磨刀动作，无需调参。
+可与 mhgu-sdk、青斩、GU-Training 和已验证的 mh4g_core 一起使用。请保留这些模组的原有依赖和顺序。普通任务按游戏规则消耗道具，GU-Training 训练场保留免消耗。分段磨刀无需另装 SDK。若遇到未知的磨刀指令改动，分段磨刀会停用，保留对方的处理。
+
+安装
+适用于 MHGU 1.4.0、Relink 原生 ABI 17（992 字节），需要 ARM 回调、HUD 和宿主 HLE 服务。Android ARM64 需要支持按平台选库的宿主。Windows x64 已做单人测试，Android 仅编译，联机未测。
+退出游戏，备份存档、配置及旧模块，停用同功能旧插件。将通用 ZIP 解压到当前 Relink 数据根目录，合并 runtime_mods。确认 runtime_mods/progressive-sharpen/mod.ini 直接位于模块目录内，在 Runtime Mods 中启用 progressive-sharpen 并重启。无需手选平台。可选的 native-menu 开关名为“逐次磨刀”，请在磨刀动作之外切换。卸载时停用并在退出游戏后移走 runtime_mods/progressive-sharpen，需要回退时恢复备份。
+
+Progressive Sharpening v0.4-Relink · progressive-sharpen
+
+Features
+Use the standard item bar. A Whetstone gives 20 sharpness per stroke for three strokes. A Whetfish gives 30 twice. Speed Sharpening gives 60 once. Slow Sharpening with a regular stone gives 15 four times. The finishing motion brings the total to 150, or 100 for a Mini Whetstone or Alchemy Whetstone, capped at maximum sharpness.
+Press evade to roll out, subject to normal stamina and action rules. Cancel before the first stroke to keep the item. The first stroke applies the normal item cost once. Cancelling keeps sharpness already restored. Protective Polish and alchemy bonuses require completion. Only the local hunter's standard sharpening action is affected. No tuning is necessary.
+Works alongside mhgu-sdk, cyan_sharpness, GU-Training and the tested mh4g_core build. Keep their existing dependencies and load order. Normal hunts use the usual item rules. The GU-Training field preserves free item use. No separate SDK is required for progressive-sharpen. Unknown changes to the required sharpening instructions leave the mod inactive and the other handler in control.
+
+Installation
+Requires MHGU 1.4.0 and Relink native ABI 17 (992 bytes) with ARM callbacks, HUD and host HLE services. Android ARM64 requires platform-specific library selection. Tested in single player on Windows x64. Android is build-only. Multiplayer is untested.
+Exit the game, back up saves, settings and the previous module, and disable duplicate plugins. Extract the universal ZIP into the active Relink data root, merging runtime_mods. Check that runtime_mods/progressive-sharpen/mod.ini sits directly in the module folder. Enable progressive-sharpen in Runtime Mods and restart. The host selects the library automatically. The optional native-menu toggle is named “逐次磨刀”. Switch only outside the sharpening action. To uninstall, disable the mod, exit the game and move runtime_mods/progressive-sharpen out of the data root. Restore your backup to roll back.

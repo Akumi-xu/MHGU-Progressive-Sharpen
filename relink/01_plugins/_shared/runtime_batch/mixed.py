@@ -24,14 +24,13 @@ for name in names:
  out.mkdir(parents=True,exist_ok=True)
  for f in ['.cargo','link','src']:shutil.copytree(src/f,out/f,dirs_exist_ok=True)
  for f in ['Cargo.lock','Cargo.toml','armv7a-none-eabi.json','build.rs','rust-toolchain.toml']:shutil.copy2(src/f,out/f)
- subprocess.run(['cargo-forge.exe','forge','build','--release'],cwd=out,env=dict(os.environ,CARGO_TARGET_DIR=str(out/'target'),CARGO_NET_OFFLINE='true'),check=True)
+ subprocess.run(['cargo','build','--release'],cwd=out,env=dict(os.environ,CARGO_TARGET_DIR=str(out/'target'),CARGO_NET_OFFLINE='true'),check=True)
  dest=run/'mixed-inputs'/name/'romfs/nativeNX/plugins'
  dest.mkdir(exist_ok=True,parents=True)
- shutil.copyfile(out/(name+'.nro'),dest/(name+'.nro'))
+ shutil.copyfile(out/'target/armv7a-none-eabi/release'/('lib'+name+'.so'),dest/(name+'.elf'))
  if name in monsters:
   shutil.copyfile(src/(name+'.ini'),dest/(name+'.ini'))
  meta[name]={'version':version}
 (run/'mixed-inputs/sources.json').write_text(json.dumps(meta))
 targets=['Windows','Android'] if flags else ['Windows']
 subprocess.run([sys.executable,'-B',here/'build.py',run,sys.argv[2],*targets,'--mixed'],check=True)
-
