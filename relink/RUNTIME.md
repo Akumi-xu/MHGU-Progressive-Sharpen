@@ -6,9 +6,9 @@
 
 Run from this directory with Python 3.11+, Windows x64 MinGW Clang, NDK r27c in `.tools/android-ndk-r27c` and matching Relink headers. Set `RELINK_CC` to the compiler path and `RELINK_SDK` to the directory containing `runtime/mod_native.h`. ARM logic is a local intermediate. Only the Runtime module and required resources are used at runtime.
 
-请预装 Rust nightly、rust-src、cargo-forge 和锁文件依赖。脚本在独立目录离线编译。
+请预装 Rust nightly、rust-src、Cargo + pyelftools 和锁文件依赖。脚本在独立目录离线编译。
 
-Install Rust nightly, rust-src, cargo-forge and the locked crates before the offline build.
+Install Rust nightly, rust-src, Cargo + pyelftools and the locked crates before the offline build.
 
 ```powershell
 $sdk = $env:RELINK_SDK
